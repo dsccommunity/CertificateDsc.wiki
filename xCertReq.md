@@ -1,0 +1,126 @@
+﻿# xCertReq
+
+## Parameters
+
+| Parameter | Attribute | DataType | Description | Allowed Values |
+| --- | --- | --- | --- | --- |
+| **Subject** | Key | String | Provide the text string to use as the subject of the certificate. ||
+| **CAType** | Write | String | The type of CA in use, Standalone/Enterprise. ||
+| **CAServerFQDN** | Write | String | The FQDN of the Active Directory Certificate Authority on the local area network. Leave empty to automatically locate. ||
+| **CARootName** | Write | String | The name of the certificate authority, by default this will be in format domain-servername-ca. Leave empty to automatically locate. ||
+| **KeyLength** | Write | String | The bit length of the encryption key to be used. Defaults to 2048. |1024, 2048, 4096, 8192|
+| **Exportable** | Write | Boolean | The option to allow the certificate to be exportable, by default it will be true. ||
+| **ProviderName** | Write | String | The selection of provider for the type of encryption to be used. ||
+| **OID** | Write | String | The Object Identifier that is used to name the object. ||
+| **KeyUsage** | Write | String | The Keyusage is a restriction method that determines what a certificate can be used for. ||
+| **CertificateTemplate** | Write | String | The template used for the definition of the certificate. ||
+| **SubjectAltName** | Write | String | The subject alternative name used to create the certificate. ||
+| **Credential** | Write | String | The credentials that will be used to access the template in the Certificate Authority. ||
+| **AutoRenew** | Write | Boolean | Determines if the resource will also renew a certificate within 7 days of expiration. ||
+| **CepURL** | Write | String | The URL to the Certification Enrollment Policy Service. ||
+| **CesURL** | Write | String | The URL to the Certification Enrollment Service. ||
+| **UseMachineContext** | Write | Boolean | Indicates whether or not the flag -adminforcemachine will be used when requesting certificates. Necessary for certain templates like e.g. DomainControllerAuthentication ||
+
+## Description
+
+The resource is used to request a new certificate from an certificate
+authority.
+
+## Examples
+
+### Example 1
+
+Request and Accept a certificate from an Active Directory Root Certificate Authority. This certificate
+is issued using an subject alternate name with multiple DNS addresses.
+
+This example is allowing storage of credentials in plain text by setting PSDscAllowPlainTextPassword to $true.
+Storing passwords in plain text is not a good practice and is presented only for simplicity and demonstration purposes.
+To learn how to securely store credentials through the use of certificates,
+please refer to the following TechNet topic: https://technet.microsoft.com/en-us/library/dn781430.aspx
+
+````powershell
+configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName xCertificate
+
+    Node $AllNodes.NodeName
+    {
+        xCertReq SSLCert
+        {
+            CARootName          = 'test-dc01-ca'
+            CAServerFQDN        = 'dc01.test.pha'
+            Subject             = 'contoso.com'
+            KeyLength           = '2048'
+            Exportable          = $true
+            ProviderName        = '"Microsoft RSA SChannel Cryptographic Provider"'
+            OID                 = '1.3.6.1.5.5.7.3.1'
+            KeyUsage            = '0xa0'
+            CertificateTemplate = 'WebServer'
+            SubjectAltName      = 'dns=fabrikam.com&dns=contoso.com'
+            AutoRenew           = $true
+            FriendlyName        = 'SSL Cert for Web Server'
+            Credential          = $Credential
+        }
+    }
+}
+````
+
+### Example 2
+
+Request and Accept a certificate from an Active Directory Root Certificate Authority.
+
+This example is allowing storage of credentials in plain text by setting PSDscAllowPlainTextPassword to $true.
+Storing passwords in plain text is not a good practice and is presented only for simplicity and demonstration purposes.
+To learn how to securely store credentials through the use of certificates,
+please refer to the following TechNet topic: https://technet.microsoft.com/en-us/library/dn781430.aspx
+
+````powershell
+configuration Example
+{
+    param
+    (
+        [Parameter()]
+        [System.String[]]
+        $NodeName = 'localhost',
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName xCertificate
+
+    Node $AllNodes.NodeName
+    {
+        xCertReq SSLCert
+        {
+            CARootName          = 'test-dc01-ca'
+            CAServerFQDN        = 'dc01.test.pha'
+            Subject             = 'foodomain.test.net'
+            KeyLength           = '2048'
+            Exportable          = $true
+            ProviderName        = '"Microsoft RSA SChannel Cryptographic Provider"'
+            OID                 = '1.3.6.1.5.5.7.3.1'
+            KeyUsage            = '0xa0'
+            CertificateTemplate = 'WebServer'
+            AutoRenew           = $true
+            FriendlyName        = 'SSL Cert for Web Server'
+            Credential          = $Credential
+        }
+    }
+}
+````
+
