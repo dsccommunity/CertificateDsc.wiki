@@ -16,7 +16,7 @@
 | **MatchSource** | Write | boolean | Causes an existing exported certificate to be compared with the certificate identified for export and re-exported if it does not match. ||
 | **Type** | Write | string | Specifies the type of certificate to export. |Cert,  P7B,  SST,  PFX|
 | **ChainOption** | Write | string | Specifies the options for building a chain when exporting a PFX certificate. |BuildChain, EndEntityCertOnly|
-| **Password** | Write | String | Specifies the password used to protect an exported PFX file. ||
+| **Password** | Write | PSCredential | Specifies the password used to protect an exported PFX file. ||
 | **ProtectTo** | Write | string[] | Specifies an array of strings for the username or group name that can access the private key of an exported PFX file without any password. ||
 | **IsExported** | Read | boolean | Returns true if the certificate file already exists and therefore has been exported. ||
 

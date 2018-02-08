@@ -9,7 +9,7 @@
 | **Location** | Key | string | The Windows Certificate Store Location to import the PFX file to. |LocalMachine,  CurrentUser|
 | **Store** | Key | string | The Windows Certificate Store Name to import the PFX file to. ||
 | **Exportable** | write | boolean | Determines whether the private key is exportable from the machine after it has been imported ||
-| **Credential** | write | object | A [PSCredential] object that is used to decrypt the PFX file. ||
+| **Credential** | write | PSCredential | A `PSCredential` object that is used to decrypt the PFX file. ||
 | **Ensure** | Write | string | Specifies whether the PFX file should be present or absent. |Present,  Absent|
 
 ## Description

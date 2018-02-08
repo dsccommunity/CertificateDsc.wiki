@@ -15,7 +15,7 @@
 | **KeyUsage** | Write | String | The Keyusage is a restriction method that determines what a certificate can be used for. ||
 | **CertificateTemplate** | Write | String | The template used for the definition of the certificate. ||
 | **SubjectAltName** | Write | String | The subject alternative name used to create the certificate. ||
-| **Credential** | Write | String | The credentials that will be used to access the template in the Certificate Authority. ||
+| **Credential** | Write | PSCredential | The `PSCredential` object containing the credentials that will be used to access the template in the Certificate Authority. ||
 | **AutoRenew** | Write | Boolean | Determines if the resource will also renew a certificate within 7 days of expiration. ||
 | **CepURL** | Write | String | The URL to the Certification Enrollment Policy Service. ||
 | **CesURL** | Write | String | The URL to the Certification Enrollment Service. ||
