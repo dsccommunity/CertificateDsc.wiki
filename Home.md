@@ -30,8 +30,8 @@ Get-DscResource -Module xCertificate
 
 ## Included resources
 
-- [xCertificateExport](xCertificateExport)
-- [xCertificateImport](xCertificateImport)
-- [xCertReq](xCertReq)
-- [xPfxImport](xPfxImport)
-- [xWaitForCertificateServices](xWaitForCertificateServices)
+- [CertificateExport](CertificateExport)
+- [CertificateImport](CertificateImport)
+- [CertReq](CertReq)
+- [PfxImport](PfxImport)
+- [WaitForCertificateServices](WaitForCertificateServices)

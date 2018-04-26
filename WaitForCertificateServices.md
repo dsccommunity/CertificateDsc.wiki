@@ -1,4 +1,4 @@
-﻿# xWaitForCertificateServices
+﻿# WaitForCertificateServices
 
 ## Parameters
 
@@ -45,17 +45,17 @@ configuration Example
         $Credential
     )
 
-    Import-DscResource -ModuleName xCertificate
+    Import-DscResource -ModuleName CertificateDsc
 
     Node $AllNodes.NodeName
     {
-        xWaitForCertificateServices RootCA
+        WaitForCertificateServices RootCA
         {
             CARootName   = 'test-dc01-ca'
             CAServerFQDN = 'dc01.test.pha'
         }
 
-        xCertReq SSLCert
+        CertReq SSLCert
         {
             CARootName          = 'test-dc01-ca'
             CAServerFQDN        = 'dc01.test.pha'
@@ -69,7 +69,7 @@ configuration Example
             AutoRenew           = $true
             FriendlyName        = 'SSL Cert for Web Server'
             Credential          = $Credential
-            DependsOn           = '[xWaitForCertificateServices]RootCA'
+            DependsOn           = '[WaitForCertificateServices]RootCA'
         }
     }
 }
