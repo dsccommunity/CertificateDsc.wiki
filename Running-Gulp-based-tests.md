@@ -1,6 +1,6 @@
 # Running Gulp Based Tests
 
-xCertificate has introduced a number of tests that use JavaScript based modules
+CertificateDsc has introduced a number of tests that use JavaScript based modules
 to validate source files (such as testing markdown files for valid syntax).
 These tests are orchestrated using [Gulp](http://gulpjs.com/). In order to
 allow these tests to be run Gulp and its dependencies must first be installed.
