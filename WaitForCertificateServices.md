@@ -30,15 +30,11 @@ To learn how to securely store credentials through the use of certificates,
 please refer to the following TechNet topic:
 https://technet.microsoft.com/en-us/library/dn781430.aspx
 
-````powershell
-configuration Example
+```powershell
+configuration WaitForCertificateServices_RequestSSLCertWithWait_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -47,7 +43,7 @@ configuration Example
 
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         WaitForCertificateServices RootCA
         {
@@ -73,5 +69,5 @@ configuration Example
         }
     }
 }
-````
+```
 

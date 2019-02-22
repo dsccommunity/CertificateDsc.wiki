@@ -8,7 +8,7 @@
 | **CAType** | Write | String | The type of CA in use, Standalone/Enterprise. ||
 | **CAServerFQDN** | Write | String | The FQDN of the Active Directory Certificate Authority on the local area network. Leave empty to automatically locate. ||
 | **CARootName** | Write | String | The name of the certificate authority, by default this will be in format domain-servername-ca. Leave empty to automatically locate. ||
-| **KeyLength** | Write | String | The bit length of the encryption key to be used. Defaults to 2048. |1024, 2048, 4096, 8192|
+| **KeyLength** | Write | String | The bit length of the encryption key to be used. Defaults to 2048. |192, 224, 256, 384, 521, 1024, 2048, 4096, 8192|
 | **Exportable** | Write | Boolean | The option to allow the certificate to be exportable, by default it will be true. ||
 | **ProviderName** | Write | String | The selection of provider for the type of encryption to be used. ||
 | **OID** | Write | String | The Object Identifier that is used to name the object. ||
@@ -20,6 +20,8 @@
 | **CepURL** | Write | String | The URL to the Certification Enrollment Policy Service. ||
 | **CesURL** | Write | String | The URL to the Certification Enrollment Service. ||
 | **UseMachineContext** | Write | Boolean | Indicates whether or not the flag -adminforcemachine will be used when requesting certificates. Necessary for certain templates like e.g. DomainControllerAuthentication ||
+| **KeyType** | Write | String | Specifies if the key type should be RSA or ECDH, defaults to RSA. |RSA, ECDH|
+| **RequestType** | Write | String | Specifies if the request type should be CMC or PKCS10, deafults to CMC. |CMC, PKCS10|
 
 ## Description
 
@@ -38,15 +40,12 @@ Storing passwords in plain text is not a good practice and is presented only for
 To learn how to securely store credentials through the use of certificates,
 please refer to the following TechNet topic: https://technet.microsoft.com/en-us/library/dn781430.aspx
 
-````powershell
-configuration Example
+```powershell
+configuration CertReq_RequestAltSSLCert_Config
 {
+    [CmdletBinding()]
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -55,7 +54,7 @@ configuration Example
 
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         CertReq SSLCert
         {
@@ -72,10 +71,12 @@ configuration Example
             AutoRenew           = $true
             FriendlyName        = 'SSL Cert for Web Server'
             Credential          = $Credential
+            KeyType             = 'RSA'
+            RequestType         = 'CMC'
         }
     }
 }
-````
+```
 
 ### Example 2
 
@@ -86,15 +87,12 @@ Storing passwords in plain text is not a good practice and is presented only for
 To learn how to securely store credentials through the use of certificates,
 please refer to the following TechNet topic: https://technet.microsoft.com/en-us/library/dn781430.aspx
 
-````powershell
-configuration Example
+```powershell
+configuration CertReq_RequestSSLCert_Config
 {
+    [CmdletBinding()]
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -103,7 +101,7 @@ configuration Example
 
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         CertReq SSLCert
         {
@@ -119,8 +117,10 @@ configuration Example
             AutoRenew           = $true
             FriendlyName        = 'SSL Cert for Web Server'
             Credential          = $Credential
+            KeyType             = 'RSA'
+            RequestType         = 'CMC'
         }
     }
 }
-````
+```
 

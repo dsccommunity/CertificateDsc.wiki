@@ -21,19 +21,12 @@ store.
 
 Import public key certificate into Trusted Root store.
 
-````powershell
-Configuration Example
+```powershell
+Configuration CertificateImport_MinimalUsage_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         CertificateImport MyTrustedRoot
         {
@@ -44,5 +37,5 @@ Configuration Example
         }
     }
 }
-````
+```
 

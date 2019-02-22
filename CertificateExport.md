@@ -31,19 +31,12 @@ store.
 
 Exports a certificate as a CERT using the friendly name to identify it.
 
-````powershell
-Configuration Example
+```powershell
+Configuration CertificateExport_CertByFriendlyName_Config
 {
-    param
-    (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost'
-    )
-
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         CertificateExport SSLCert
         {
@@ -53,21 +46,17 @@ Configuration Example
         }
     }
 }
-````
+```
 
 ### Example 2
 
 Exports a certificate as a PFX using the friendly name to identify it.
 
-````powershell
-Configuration Example
+```powershell
+Configuration CertificateExport_PfxByFriendlyName_Config
 {
     param
     (
-        [Parameter()]
-        [System.String[]]
-        $NodeName = 'localhost',
-
         [Parameter(Mandatory = $true)]
         [ValidateNotNullorEmpty()]
         [System.Management.Automation.PSCredential]
@@ -76,7 +65,7 @@ Configuration Example
 
     Import-DscResource -ModuleName CertificateDsc
 
-    Node $AllNodes.NodeName
+    Node localhost
     {
         CertificateExport SSLCert
         {
@@ -87,5 +76,5 @@ Configuration Example
         }
     }
 }
-````
+```
 
