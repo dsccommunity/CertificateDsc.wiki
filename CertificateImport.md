@@ -1,14 +1,15 @@
-﻿# CertificateImport
+# CertificateImport
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Thumbprint** | Key | string | The thumbprint (unique identifier) of the certificate you're importing. ||
-| **Path** | Required | string | The path to the CER file you want to import. ||
-| **Location** | Key | string | The Windows Certificate Store Location to import the certificate to. |LocalMachine,  CurrentUser|
-| **Store** | Key | string | The Windows Certificate Store Name to import the certificate to. ||
-| **Ensure** | Write | string | Specifies whether the certificate should be present or absent. |Present,  Absent|
+| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the certificate you're importing. | |
+| **Path** | Required | String | The path to the CER file you want to import. | |
+| **Location** | Key | String | The Windows Certificate Store Location to import the certificate to. | LocalMachine, CurrentUser |
+| **Store** | Key | String | The Windows Certificate Store Name to import the certificate to. | |
+| **Ensure** | Write | String | Specifies whether the certificate should be present or absent. | Present, Absent |
+| **FriendlyName** | Write | String | The friendly name of the certificate to set in the Windows Certificate Store. | |
 
 ## Description
 
@@ -34,6 +35,30 @@ Configuration CertificateImport_MinimalUsage_Config
             Location   = 'LocalMachine'
             Store      = 'Root'
             Path       = '\\Server\Share\Certificates\MyTrustedRoot.cer'
+        }
+    }
+}
+```
+
+### Example 2
+
+Import public key certificate into Trusted Root store and
+set the Fiendly Name to 'Contoso Root CA'.
+
+```powershell
+Configuration CertificateImport_FriendlyName_Config
+{
+    Import-DscResource -ModuleName CertificateDsc
+
+    Node localhost
+    {
+        CertificateImport MyTrustedRoot
+        {
+            Thumbprint   = 'c81b94933420221a7ac004a90242d8b1d3e5070d'
+            Location     = 'LocalMachine'
+            Store        = 'Root'
+            Path         = '\\Server\Share\Certificates\MyTrustedRoot.cer'
+            FriendlyName = 'Contoso Root CA'
         }
     }
 }

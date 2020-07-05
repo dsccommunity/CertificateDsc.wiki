@@ -1,16 +1,17 @@
-﻿# PfxImport
+# PfxImport
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Thumbprint** | Key | string | The thumbprint (unique identifier) of the PFX file you're importing. ||
-| **Path** | Write | string | The path to the PFX file you want to import. ||
-| **Location** | Key | string | The Windows Certificate Store Location to import the PFX file to. |LocalMachine,  CurrentUser|
-| **Store** | Key | string | The Windows Certificate Store Name to import the PFX file to. ||
-| **Exportable** | write | boolean | Determines whether the private key is exportable from the machine after it has been imported ||
-| **Credential** | write | PSCredential | A `PSCredential` object that is used to decrypt the PFX file. ||
-| **Ensure** | Write | string | Specifies whether the PFX file should be present or absent. |Present,  Absent|
+| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the PFX file you're importing. | |
+| **Path** | Write | String | The path to the PFX file you want to import. | |
+| **Location** | Key | String | The Windows Certificate Store Location to import the PFX file to. | LocalMachine, CurrentUser |
+| **Store** | Key | String | The Windows Certificate Store Name to import the PFX file to. | |
+| **Exportable** | Write | Boolean | Determines whether the private key is exportable from the machine after it has been imported | |
+| **Credential** | Write | PSCredential | A `PSCredential` object that is used to decrypt the PFX file. | |
+| **Ensure** | Write | String | Specifies whether the PFX file should be present or absent. | Present, Absent |
+| **FriendlyName** | Write | String | The friendly name of the certificate to set in the Windows Certificate Store. | |
 
 ## Description
 
@@ -50,7 +51,7 @@ Configuration PfxImport_InstallPFXForWebSite_Config
     )
 
     Import-DscResource -ModuleName CertificateDsc
-    Import-DscResource -ModuleName xWebAdministration
+    Import-DscResource -ModuleName xWebAdministration -ModuleVersion 3.1.1
 
     Node localhost
     {
@@ -148,6 +149,39 @@ Configuration PfxImport_RemovePFX_Config
             Store      = 'My'
             Credential = $Credential
             Ensure     = 'Absent'
+        }
+    }
+}
+```
+
+### Example 4
+
+Import a PFX into the 'My' Local Machine certificate store and
+set the Fiendly Name to 'Web Site Certificate'.
+
+```powershell
+Configuration PfxImport_FriendlyName_Config
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName CertificateDsc
+
+    Node localhost
+    {
+        PfxImport CompanyCert
+        {
+            Thumbprint   = 'c81b94933420221a7ac004a90242d8b1d3e5070d'
+            Path         = '\\Server\Share\Certificates\CompanyCert.pfx'
+            Location     = 'LocalMachine'
+            Store        = 'My'
+            Credential   = $Credential
+            FriendlyName = 'Web Site Certificate'
         }
     }
 }

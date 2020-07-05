@@ -1,13 +1,13 @@
-﻿# WaitForCertificateServices
+# WaitForCertificateServices
 
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **CAServerFQDN** | Key | String | The FQDN of the Active Directory Certificate Service Certificate Authority to wait for. ||
-| **CARootName** | Key | String | The name of the Active Directory Certificate Service Certificate Authority to wait for. ||
-| **RetryIntervalSeconds** | Write | Uint32 | Specifies the number of seconds to wait for the Active Directory Certificate Service Certificate Authority to become available. Defaults to 10 seconds. ||
-| **RetryCount** | Write | Uint32 | The number of times to loop the retry interval while waiting for the Active Directory Certificate Service Certificate Authority. Defaults to 60 retries. ||
+| **CAServerFQDN** | Key | String | The FQDN of the Active Directory Certificate Service Certificate Authority to wait for. | |
+| **CARootName** | Key | String | The name of the Active Directory Certificate Service Certificate Authority to wait for. | |
+| **RetryIntervalSeconds** | Write | UInt32 | Specifies the number of seconds to wait for the Active Directory Certificate Service Certificate Authority to become available. Defaults to 10 seconds. | |
+| **RetryCount** | Write | UInt32 | The number of times to loop the retry interval while waiting for the Active Directory Certificate Service Certificate Authority. Defaults to 60 retries. | |
 
 ## Description
 
