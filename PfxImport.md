@@ -18,6 +18,19 @@
 The resource is used to import a PFX certificate into a Windows certificate
 store.
 
+## Credentials for Importing a Private Key
+
+Depending on your operating system and domain configuration, you may need to
+use a local or domain administrator credential to import certificates with a
+private key. To do this, set the `PsDscRunAsCredential` parameter with this
+resource to the credential of a local or domain administrator for this machine.
+
+If you still have problems importing the PFX into the Local Machine store
+please check the account specified in `PsDscRunAsCredential` has permissions
+to `$env:SystemDrive:\Documents and Settings\All Users\Application Data\Microsoft\Crypto\RSA\MachineKeys`.
+See [this page](https://docs.microsoft.com/en-us/troubleshoot/iis/cannot-import-ssl-pfx-local-certificate)
+for more information.
+
 ## Requirements
 
 - Target machine must be running Windows Server 2008 R2 or later.
@@ -182,6 +195,48 @@ Configuration PfxImport_FriendlyName_Config
             Store        = 'My'
             Credential   = $Credential
             FriendlyName = 'Web Site Certificate'
+        }
+    }
+}
+```
+
+### Example 5
+
+Import a PFX into the 'Root' Local Machine certificate store using
+an administrator credential. The password in the Credential parameter
+is used to decrypt the PFX file and the PsDscRunAsCredential is the
+account that is used to import the certificate and private key into
+Local Machine store. The PsDscRunAsCredential must have permission
+to import the certificate and private key.
+
+```powershell
+Configuration PfxImport_InstallPFXAdministrator_Config
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential,
+
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $AdminCredential
+    )
+
+    Import-DscResource -ModuleName CertificateDsc
+
+    Node localhost
+    {
+        PfxImport CompanyCert
+        {
+            Thumbprint           = 'c81b94933420221a7ac004a90242d8b1d3e5070d'
+            Path                 = '\\Server\Share\Certificates\CompanyCert.pfx'
+            Location             = 'LocalMachine'
+            Store                = 'Root'
+            Credential           = $Credential
+            PsDscRunAsCredential = $AdminCredential
         }
     }
 }
