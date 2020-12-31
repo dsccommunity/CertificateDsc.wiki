@@ -1,6 +1,6 @@
 # Welcome to the CertificateDsc wiki
 
-<sup>*CertificateDsc v5.0.0*</sup>
+<sup>*CertificateDsc v5.0.1-preview0001*</sup>
 
 Here you will find all the information you need to make use of the CertificateDsc
 DSC resources, including details of the resources that are available, current
@@ -33,4 +33,4 @@ Get-DscResource -Module CertificateDsc
 
 ## Change Log
 
-A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/CertificateDsc/blob/master/CHANGELOG.md).
+A full list of changes in each version can be found in the [change log](https://github.com/dsccommunity/CertificateDsc/blob/main/CHANGELOG.md).
