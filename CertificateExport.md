@@ -15,8 +15,8 @@
 | **Store** | Write | String | The Windows Certificate Store Name to search for the certificate to export from. Certificate selector parameter. Defaults to 'My'. | |
 | **AllowExpired** | Write | Boolean | Allow an expired certificate to be exported. Certificate selector parameter. | |
 | **MatchSource** | Write | Boolean | Causes an existing exported certificate to be compared with the certificate identified for export and re-exported if it does not match. | |
-| **Type** | Write | String | Specifies the type of certificate to export. | Cert, P7B, SST, PFX |
-| **ChainOption** | Write | String | Specifies the options for building a chain when exporting a PFX certificate. | BuildChain, EndEntityCertOnly |
+| **Type** | Write | String | Specifies the type of certificate to export. | `Cert`, `P7B`, `SST`, `PFX` |
+| **ChainOption** | Write | String | Specifies the options for building a chain when exporting a PFX certificate. | `BuildChain`, `EndEntityCertOnly` |
 | **Password** | Write | PSCredential | Specifies the password used to protect an exported PFX file. | |
 | **ProtectTo** | Write | StringArray[] | Specifies an array of strings for the username or group name that can access the private key of an exported PFX file without any password. | |
 | **IsExported** | Read | Boolean | Returns true if the certificate file already exists and therefore has been exported. | |
