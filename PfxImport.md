@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- |
 | **Thumbprint** | Key | String | The thumbprint (unique identifier) of the PFX file you're importing. | |
 | **Path** | Write | String | The path to the PFX file you want to import. | |
+| **Content** | Write | String | The base64 encoded content of the PFX file you want to import. | |
 | **Location** | Key | String | The Windows Certificate Store Location to import the PFX file to. | `LocalMachine`, `CurrentUser` |
 | **Store** | Key | String | The Windows Certificate Store Name to import the PFX file to. | |
 | **Exportable** | Write | Boolean | Determines whether the private key is exportable from the machine after it has been imported | |
@@ -237,6 +238,44 @@ Configuration PfxImport_InstallPFXAdministrator_Config
             Store                = 'Root'
             Credential           = $Credential
             PsDscRunAsCredential = $AdminCredential
+        }
+    }
+}
+```
+
+### Example 6
+
+Import a PFX into the 'My' Local Machine certificate store.
+
+```powershell
+Configuration PfxImport_InstallPFXFromContent_Config
+{
+    param
+    (
+        [Parameter(Mandatory = $true)]
+        [ValidateNotNullorEmpty()]
+        [System.Management.Automation.PSCredential]
+        $Credential
+    )
+
+    Import-DscResource -ModuleName CertificateDsc
+
+    <#
+        Create mock base64 value
+        example for converting an existing file:
+        $contentBase64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes($certificateFilePath))
+    #>
+    $contentBase64 = [System.Convert]::ToBase64String(@(00, 00, 00))
+
+    Node localhost
+    {
+        PfxImport CompanyCert
+        {
+            Thumbprint = 'c81b94933420221a7ac004a90242d8b1d3e5070d'
+            Content    = $contentBase64
+            Location   = 'LocalMachine'
+            Store      = 'My'
+            Credential = $Credential
         }
     }
 }
