@@ -5,6 +5,7 @@
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
 | **Subject** | Key | String | Provide the text string to use as the subject of the certificate. | |
+| **FriendlyName** | Key | String | Specifies a friendly name for the certificate. | |
 | **CAType** | Write | String | The type of CA in use, Standalone/Enterprise. | |
 | **CAServerFQDN** | Write | String | The FQDN of the Active Directory Certificate Authority on the local area network. Leave empty to automatically locate. | |
 | **CARootName** | Write | String | The name of the certificate authority, by default this will be in format domain-servername-ca. Leave empty to automatically locate. | |
@@ -20,7 +21,6 @@
 | **CepURL** | Write | String | The URL to the Certification Enrollment Policy Service. | |
 | **CesURL** | Write | String | The URL to the Certification Enrollment Service. | |
 | **UseMachineContext** | Write | Boolean | Indicates whether or not the flag -adminforcemachine will be used when requesting certificates. Necessary for certain templates like e.g. DomainControllerAuthentication | |
-| **FriendlyName** | Write | String | Specifies a friendly name for the certificate. | |
 | **KeyType** | Write | String | Specifies if the key type should be RSA or ECDH, defaults to RSA. | `RSA`, `ECDH` |
 | **RequestType** | Write | String | Specifies if the request type should be CMC or PKCS10, deafults to CMC. | `CMC`, `PKCS10` |
 

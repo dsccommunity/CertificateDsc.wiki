@@ -1,6 +1,6 @@
 # Welcome to the CertificateDsc wiki
 
-<sup>*CertificateDsc v5.1.0*</sup>
+<sup>*CertificateDsc v6.0.0-preview0001*</sup>
 
 Here you will find all the information you need to make use of the CertificateDsc
 DSC resources, including details of the resources that are available, current
