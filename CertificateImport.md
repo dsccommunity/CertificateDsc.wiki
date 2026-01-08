@@ -1,16 +1,14 @@
-# CertificateImport
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the certificate you're importing. | |
-| **Path** | Write | String | The path to the CER file you want to import. | |
-| **Content** | Write | String | The base64 encoded content of the CER file you want to import. | |
 | **Location** | Key | String | The Windows Certificate Store Location to import the certificate to. | `LocalMachine`, `CurrentUser` |
 | **Store** | Key | String | The Windows Certificate Store Name to import the certificate to. | |
+| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the certificate you're importing. | |
+| **Content** | Write | String | The base64 encoded content of the CER file you want to import. | |
 | **Ensure** | Write | String | Specifies whether the certificate should be present or absent. | `Present`, `Absent` |
 | **FriendlyName** | Write | String | The friendly name of the certificate to set in the Windows Certificate Store. | |
+| **Path** | Write | String | The path to the CER file you want to import. | |
 
 ## Description
 
@@ -94,4 +92,6 @@ Configuration CertificateImport_WithContent_Config
     }
 }
 ```
+
+
 

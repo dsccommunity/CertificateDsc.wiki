@@ -1,28 +1,26 @@
-# CertReq
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Subject** | Key | String | Provide the text string to use as the subject of the certificate. | |
 | **FriendlyName** | Key | String | Specifies a friendly name for the certificate. | |
-| **CAType** | Write | String | The type of CA in use, Standalone/Enterprise. | |
-| **CAServerFQDN** | Write | String | The FQDN of the Active Directory Certificate Authority on the local area network. Leave empty to automatically locate. | |
-| **CARootName** | Write | String | The name of the certificate authority, by default this will be in format domain-servername-ca. Leave empty to automatically locate. | |
-| **KeyLength** | Write | String | The bit length of the encryption key to be used. Defaults to 2048. | `192`, `224`, `256`, `384`, `521`, `1024`, `2048`, `4096`, `8192` |
-| **Exportable** | Write | Boolean | The option to allow the certificate to be exportable, by default it will be true. | |
-| **ProviderName** | Write | String | The selection of provider for the type of encryption to be used. | |
-| **OID** | Write | String | The Object Identifier that is used to name the object. | |
-| **KeyUsage** | Write | String | The Keyusage is a restriction method that determines what a certificate can be used for. | |
-| **CertificateTemplate** | Write | String | The template used for the definition of the certificate. | |
-| **SubjectAltName** | Write | String | The subject alternative name used to create the certificate. | |
-| **Credential** | Write | PSCredential | The `PSCredential` object containing the credentials that will be used to access the template in the Certificate Authority. | |
+| **Subject** | Key | String | Provide the text string to use as the subject of the certificate. | |
 | **AutoRenew** | Write | Boolean | Determines if the resource will also renew a certificate within 7 days of expiration. | |
+| **CARootName** | Write | String | The name of the certificate authority, by default this will be in format domain-servername-ca. Leave empty to automatically locate. | |
+| **CAServerFQDN** | Write | String | The FQDN of the Active Directory Certificate Authority on the local area network. Leave empty to automatically locate. | |
+| **CAType** | Write | String | The type of CA in use, Standalone/Enterprise. | |
 | **CepURL** | Write | String | The URL to the Certification Enrollment Policy Service. | |
+| **CertificateTemplate** | Write | String | The template used for the definition of the certificate. | |
 | **CesURL** | Write | String | The URL to the Certification Enrollment Service. | |
-| **UseMachineContext** | Write | Boolean | Indicates whether or not the flag -adminforcemachine will be used when requesting certificates. Necessary for certain templates like e.g. DomainControllerAuthentication | |
+| **Credential** | Write | PSCredential | The `PSCredential` object containing the credentials that will be used to access the template in the Certificate Authority. | |
+| **Exportable** | Write | Boolean | The option to allow the certificate to be exportable, by default it will be true. | |
+| **KeyLength** | Write | String | The bit length of the encryption key to be used. Defaults to 2048. | `192`, `224`, `256`, `384`, `521`, `1024`, `2048`, `4096`, `8192` |
 | **KeyType** | Write | String | Specifies if the key type should be RSA or ECDH, defaults to RSA. | `RSA`, `ECDH` |
+| **KeyUsage** | Write | String | The Keyusage is a restriction method that determines what a certificate can be used for. | |
+| **OID** | Write | String | The Object Identifier that is used to name the object. | |
+| **ProviderName** | Write | String | The selection of provider for the type of encryption to be used. | |
 | **RequestType** | Write | String | Specifies if the request type should be CMC or PKCS10, deafults to CMC. | `CMC`, `PKCS10` |
+| **SubjectAltName** | Write | String | The subject alternative name used to create the certificate. | |
+| **UseMachineContext** | Write | Boolean | Indicates whether or not the flag -adminforcemachine will be used when requesting certificates. Necessary for certain templates like e.g. DomainControllerAuthentication | |
 
 ## Description
 
@@ -124,4 +122,6 @@ configuration CertReq_RequestSSLCert_Config
     }
 }
 ```
+
+
 

@@ -1,18 +1,16 @@
-# PfxImport
-
 ## Parameters
 
 | Parameter | Attribute | DataType | Description | Allowed Values |
 | --- | --- | --- | --- | --- |
-| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the PFX file you're importing. | |
-| **Path** | Write | String | The path to the PFX file you want to import. | |
-| **Content** | Write | String | The base64 encoded content of the PFX file you want to import. | |
 | **Location** | Key | String | The Windows Certificate Store Location to import the PFX file to. | `LocalMachine`, `CurrentUser` |
 | **Store** | Key | String | The Windows Certificate Store Name to import the PFX file to. | |
-| **Exportable** | Write | Boolean | Determines whether the private key is exportable from the machine after it has been imported | |
+| **Thumbprint** | Key | String | The thumbprint (unique identifier) of the PFX file you're importing. | |
+| **Content** | Write | String | The base64 encoded content of the PFX file you want to import. | |
 | **Credential** | Write | PSCredential | A `PSCredential` object that is used to decrypt the PFX file. | |
 | **Ensure** | Write | String | Specifies whether the PFX file should be present or absent. | `Present`, `Absent` |
+| **Exportable** | Write | Boolean | Determines whether the private key is exportable from the machine after it has been imported | |
 | **FriendlyName** | Write | String | The friendly name of the certificate to set in the Windows Certificate Store. | |
+| **Path** | Write | String | The path to the PFX file you want to import. | |
 
 ## Description
 
@@ -280,4 +278,6 @@ Configuration PfxImport_InstallPFXFromContent_Config
     }
 }
 ```
+
+
 

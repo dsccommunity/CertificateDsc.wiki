@@ -1,6 +1,6 @@
 ﻿[Home](Home)
 
-### General
+### Resources
 
 - [CertificateExport](CertificateExport)
 - [CertificateImport](CertificateImport)
